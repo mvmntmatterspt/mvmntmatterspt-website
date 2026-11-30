@@ -166,13 +166,18 @@ title="Mobile Physical Therapy Services in South Denver"
                        rounded-lg"
               >
                 <!-- Background -->
-                <img
-                  src={service.image?.src}
-                  alt=""
-                  class="absolute inset-0 h-full w-full object-cover
-                         transition duration-500
-                         group-hover:scale-[1.03]"
-                />
+{service.image && (
+  <Image
+    src={service.image}
+    alt=""
+    width={800}
+    format="webp"
+    quality={85}
+    class="absolute inset-0 h-full w-full object-cover
+           transition duration-500
+           group-hover:scale-[1.03]"
+  />
+)}
 
                 <!-- Overlay -->
               <div
