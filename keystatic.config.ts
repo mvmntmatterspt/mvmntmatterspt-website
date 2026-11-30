@@ -90,6 +90,7 @@ export default config({
           label: "Image Position",
           defaultValue: "50% 50%",
         }),
+        price: fields.number({ label: "Service Price" }),
       },
     }),
     testimonials: collection({

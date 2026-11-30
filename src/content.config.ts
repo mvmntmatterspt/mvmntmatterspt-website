@@ -25,6 +25,7 @@ const services = defineCollection({
       description: z.string(),
       image: image().optional(),
       position: z.string(),
+      price: z.number(),
     }),
 });
 const faqs = defineCollection({
