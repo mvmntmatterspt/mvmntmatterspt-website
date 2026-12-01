@@ -34,13 +34,13 @@ const aboveFooterMobileImage = await getImage({
 const serviceEntries=await getCollection('services')
 
 const serviceIconConfig: Record<string, ServiceDisplayConfig> = {
-  // "tennis-assessment": {
-  //   icon: TennisSwing,
-  //   iconProps: {
-  //     width: 64,
-  //     height: 64,
-  //   },
-  // },
+  "tennis-assessment": {
+    icon: TennisSwing,
+    iconProps: {
+      width: 64,
+      height: 64,
+    },
+  },
 
   "golf-assessment": {
     icon: GolfSwing,
@@ -91,7 +91,7 @@ title="Mobile Physical Therapy Services in South Denver"
       <!-- Text overlay -->
       <div
         class="absolute left-2 top-1/10 z-10
-        w-[35%]
+        w-[40%]
         sm:w-[25%]
              -translate-y-1/4
              md:left-[8%]
@@ -101,12 +101,7 @@ title="Mobile Physical Therapy Services in South Denver"
              
       >
         <h1
-          class="text-reveal font-cormorant font-semibold
-             text-deeper-teal
-               text-2xl leading-[0.95]
-               sm:text-3xl
-               md:text-4xl
-               lg:text-5xl"
+          class="hero-heading"
         >
           Invest in you
         </h1>
@@ -115,7 +110,7 @@ title="Mobile Physical Therapy Services in South Denver"
 
           <div class="mt-5 h-px w-12 bg-deeper-teal"></div>
           <p
-            class="mt-6 md:mt-8 font-cormorant font-semibold text-deeper-teal/90 text-sm md:text-lg lg:text-2xl leading-4 md:leading-6"
+            class="hero-sub-heading"
           >
             Your health, movement, and well-being are worth it
           </p>
@@ -125,7 +120,7 @@ title="Mobile Physical Therapy Services in South Denver"
   </section>
 
   <section class="bg-sky-alt-bg px-6 py-12 md:py-12 reveal-fade">
-  <div class="mx-auto max-w-7xl">
+  <div class="mx-auto max-w-[90%] ">
 
     <div class="mb-4 text-center">
       <p
@@ -136,14 +131,14 @@ title="Mobile Physical Therapy Services in South Denver"
       </p>
 
       <h2
-        class="font-serif text-2xl font-normal text-stone-950
+        class="font-serif text-xl font-normal text-stone-950
                md:text-3xl"
       >
         Choose the care that fits your goals.
       </h2>
     </div>
 
-    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
       {
         services.map((service) => {
           const Icon = service.icon;

@@ -78,21 +78,9 @@ const groupedFaqs = categories.map((category) => ({
              lg:left-4
              max-w-2xl"
       >
-        <h1
-          class="text-reveal font-cormorant
-               text-2xl text-deeper-teal font-semibold leading-[0.95]
-               md:text-4xl
-               lg:text-6xl"
-        >
-          A few things to know
-        </h1>
+        <h1 class="hero-heading">A few things to know</h1>
 
-        <p
-          class="text-reveal-late mt-4 leading-snug text-deeper-teal/90
-               sm:text-lg
-               md:text-xl
-               lg:text-3xl"
-        >
+        <p class="hero-sub-heading">
           Still have questions? Reach out&mdash;I'm happy to help!
         </p>
       </div>
@@ -101,10 +89,6 @@ const groupedFaqs = categories.map((category) => ({
 
   <div class="bg-sand-bg">
     <section class="mx-auto max-w-4xl px-6 py-16">
-      <h1 class="mb-10 text-center text-3xl font-semibold text-stone-950">
-        Frequently Asked Questions
-      </h1>
-
       {
         groupedFaqs.map((group) => (
           <div class="mb-12">
