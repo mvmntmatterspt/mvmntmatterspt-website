@@ -7,7 +7,7 @@ export const businessSchema = {
   "@id": `${SITE_URL}/#business`,
 
   name: "MVMNT Matters Physical Therapy",
-  alternateName: "MVMNT Matters",
+  alternateName: "MVMNT MATTERS PT",
   url: SITE_URL,
 
   description:
