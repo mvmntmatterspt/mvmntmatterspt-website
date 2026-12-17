@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-const { hasWave = false } = Astro.props;
 import CircleLogoDark from '@assets/images/mvnmt-logo-circle-dark.svg';
 import CircleLogoLight from '@assets/images/MVMNT-logo-circle-black.svg';
 import CustomLogo from '../components/LogoCustom.astro';
@@ -11,13 +10,7 @@ const contactPhone = '(720)375-3613';
 const contactPhoneHref = '+17203753613';
 ---
 
-<footer
-  class:list={[
-    hasWave
-      ? 'bg-white text-deeper-teal'
-      : 'bg-deeper-teal text-neutral-content',
-  ]}
->
+<footer class="bg-deeper-teal text-neutral-content" ,>
   <div
     class="mx-auto flex min-h-56 max-w-7xl lg:w-full flex-col justify-between
            gap-10 px-6 py-10
@@ -28,25 +21,15 @@ const contactPhoneHref = '+17203753613';
     <div class="flex gap-5
              sm:flex-row items-center">
       <!-- Logo -->
-      {
-        hasWave ? (
-          <CustomLogo
-            class="h-auto w-40 shrink-0
-               sm:w-48
-               md:w-64"
-          />
-        ) : (
-          <CircleLogoDark
-            class="h-auto w-40 shrink-0
+      <CircleLogoDark
+        class="h-auto w-40 shrink-0
                sm:w-48
                md:w-56"
-          />
-        )
-      }
+      />
 
       <!-- Divider -->
       <div
-        class:list={[hasWave ? 'bg-deeper-teal ' : ' bg-white/30']}
+        class="bg-white/30"
         class="hidden sm:h-28 w-px sm:block"
         aria-hidden="true"
       >
@@ -55,14 +38,14 @@ const contactPhoneHref = '+17203753613';
       <!-- Brand text -->
       <div class="max-w-xl text-left">
         <p
-          class:list={[hasWave ? 'text-deeper-teal ' : ' text-white']}
+          class="text-white"
           class="font-serif text-2xl leading-tight md:text-3xl"
         >
           Ready to work together?
         </p>
 
         <p
-          class:list={[hasWave ? 'text-deeper-teal ' : ' text-white/70']}
+          class="text-white/70"
           class="mt-2 max-w-md text-sm leading-6 md:text-base"
         >
           Let's create a plan that fits your life
@@ -78,7 +61,7 @@ const contactPhoneHref = '+17203753613';
       <!-- Left -->
       <div class="space-y-5 text-left">
         <p
-          class:list={[hasWave ? 'text-deeper-teal/80 ' : ' text-white/60']}
+          class="text-white/60"
           class="max-w-lg text-xs font-medium uppercase leading-5 tracking-[0.12em]"
         >
           Proudly serving highlands ranch, littleton, greenwood village, parker

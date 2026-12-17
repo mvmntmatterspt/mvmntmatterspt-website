@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 const blogs = await getCollection('blog');
 ---
 
-<BaseLayout title="Blog" hasWave={true}>
+<BaseLayout title="Blog">
   <ul>
     {
       blogs.map((blog) => (

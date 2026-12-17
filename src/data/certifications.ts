@@ -27,12 +27,12 @@ export const certifications: Certification[] = [
       "The highest certification level for orthopedic physical therapy",
   },
   {
-    short: "TPI 2",
+    short: "TPI 3",
     slug: "tpi",
-    name: "Titleist Performance Institute Medical Level 2",
+    name: "Titleist Medical Level 3",
     icon: Flag,
     description:
-      "Advanced Golf-Specific Medical & Injury Assessment Training from the Titleist Performance Institute",
+      "The highest level of certification for a medical practitioner from the Titleist Performance Institute",
   },
   {
     short: "TPS",
