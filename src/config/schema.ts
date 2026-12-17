@@ -13,7 +13,17 @@ export const businessSchema = {
   description:
     "Mobile physical therapy serving Highlands Ranch, Littleton, Greenwood Village, Parker, and surrounding South Denver communities in Colorado.",
 
-  medicalSpecialty: "https://schema.org/Physiotherapy",
+  knowsAbout: [
+    "Physical Therapy",
+    "Mobile Physical Therapy",
+    "Physiotherapy",
+    "Sports Rehabilitation",
+    "Golf Physical Therapy",
+    "Golf Movement Assessment",
+    "Tennis Assessment",
+    "Tennis Physical Therapy",
+    "Telehealth Physical Therapy",
+  ],
 
   areaServed: [
     {
