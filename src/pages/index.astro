@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getImage, Image } from 'astro:assets';
-
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { Testimonial } from '../components/TestimonialCarousel';
 import TestimonialCarousel from '../components/TestimonialCarousel';
@@ -11,9 +10,11 @@ import heroImage from '@assets/images/homepage/hero-2.jpg';
 const testimonials = await getCollection('testimonials');
 const formattedTestimonials: Testimonial[] = testimonials.map((item) => ({
   review: item.data.review,
-  name: item.data.name,
-  relationship: item.data.relationship,
-  headline: item.data.relationship,
+  ...(item.data.name?.trim() && { name: item.data.name }),
+  ...(item.data.relationship?.trim() && {
+    relationship: item.data.relationship,
+  }),
+  ...(item.data.headline?.trim() && { headline: item.data.headline }),
 }));
 
 const servicesWeTreat = [
@@ -126,6 +127,11 @@ const features = [
                 modern life.
               </span>
             </span>
+            <p
+              class="mt-5 font-semibold text-deeper-teal text-sm md:text-xl lg:text-2xl w-44 md:w-72 lg:w-88"
+            >
+              Mobile Physical Therapy in Highlands Ranch & South Denver
+            </p>
           </h1>
 
           <div class="hero-sub-heading w-48 sm:w-60 lg:w-2xl">
@@ -189,11 +195,11 @@ const features = [
           <a
             href="/about"
             class="animate-float mt-6 inline-flex items-center gap-2
-               text-xs font-extrabold uppercase tracking-widest
+               text-xs font-bold uppercase tracking-wide
                text-stone-950"
           >
-            About
-            <span aria-hidden="true">→</span>
+            About <ArrowRight size={14} />
+            <span aria-hidden="true"></span>
           </a>
         </div>
 
@@ -220,6 +226,13 @@ const features = [
               <br />
               Results that move with you.
             </p>
+            <a
+              href="#testimonials"
+              class="animate-float justify-center inline-flex gap-2 items-center text-xs tracking-wide
+                   font-bold uppercase text-stone-950
+                   transition hover:opacity-90"
+              >What clients are saying <ArrowRight size={16} /></a
+            >
           </div>
         </div>
       </div>
@@ -437,16 +450,16 @@ const features = [
       </div>
     </section>
 
-    <!-- <section class="bg-sky-alt-bg">
+    <section class="bg-sky-alt-bg" id="testimonials">
       <h1
         class="mt-8 text-center text-sm font-semibold uppercase
                  tracking-[0.14em] text-deeper-teal
                  md:text-lg"
       >
-        WHAT PATIENTS ARE SAYING
+        WHAT CLIENTS ARE SAYING
       </h1>
       <TestimonialCarousel testimonials={formattedTestimonials} client:load />
-    </section> -->
+    </section>
   </main>
 </BaseLayout>
 

@@ -4,8 +4,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 // Export the interface so Astro can reuse it for typing
 export interface Testimonial {
   review: string;
-  name: string;
-  relationship: string;
+  name?: string;
+  relationship?: string;
   headline?: string;
 }
 
@@ -44,8 +44,8 @@ export default function TestimonialCarousel({
   const current = testimonials[currentIndex];
 
   return (
-    <div className="flex flex-col items-center justify-center md:min-h-72">
-      <div className="relative w-full text-center">
+    <div className="my-6 flex flex-col items-center justify-center md:min-h-72">
+      <div className="relative w-full ">
         {/* Left Arrow */}
         <button
           onClick={handlePrev}
@@ -84,22 +84,36 @@ export default function TestimonialCarousel({
         mx-auto
       "
           >
-            <p
+            <div
               className="
-          text-sm md:text-lg
-          italic leading-7 md:leading-8
-          text-stone-900
-          mb-4
-        "
+    space-y-4
+    text-xs md:text-lg
+     leading-7 md:leading-7
+    text-stone-800/90
+    mb-4
+  "
             >
-              "{current.review}"
-            </p>
-
-            <h4 className="font-bold text-gray-900">{current.name}</h4>
-
-            <span className="text-sm text-gray-500">
-              {current.relationship}
-            </span>
+              {current.review
+                .split("\n")
+                .filter(Boolean)
+                .map((paragraph, index, arr) => (
+                  <p key={index}>
+                    {index === 0 && '"'}
+                    {paragraph}
+                    {index === arr.length - 1 && '"'}
+                  </p>
+                ))}
+            </div>
+            <div className="text-center">
+              {current.name && (
+                <h4 className="font-bold text-gray-900">{current.name}</h4>
+              )}
+              {current.relationship && (
+                <span className="text-sm text-gray-500">
+                  {current.relationship}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 

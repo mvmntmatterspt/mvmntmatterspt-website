@@ -53,8 +53,8 @@ const testimonials = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./src/content/testimonials" }),
   schema: () =>
     z.object({
-      name: z.string(),
-      relationship: z.string(),
+      name: z.string().optional(),
+      relationship: z.string().optional(),
       headline: z.string().optional(),
       review: z.string(),
     }),

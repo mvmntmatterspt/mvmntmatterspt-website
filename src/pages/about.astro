@@ -5,6 +5,7 @@ import HeroPic from '@assets/images/about-image/hero-4.jpg';
 import FamilyPic from '@assets/images/about-image/family.jpg';
 import StoryImage from '@assets/images/about-image/story-11.jpg';
 import { certifications } from '../data/certifications';
+import { ArrowRight } from 'lucide-react';
 
 interface Props {
   index?: number;
@@ -211,6 +212,18 @@ const { index = 1 } = Astro.props;
               get back to what moves you.
             </p>
             <p><strong>Because movement matters.</strong></p>
+          </div>
+          <div class="mt-6 flex items-center gap-2">
+            <a
+              href="/#testimonials"
+              class="mt-6 inline-flex items-center gap-2
+                 rounded-full bg-deeper-teal/80
+                 px-4 md:px-6 py-2
+                 text-xs md:text-lg font-semibold uppercase tracking-wide
+                 text-sand-bg
+                 transition hover:opacity-90"
+              >What clients are saying <ArrowRight size={16} /></a
+            >
           </div>
         </div>
       </div>
