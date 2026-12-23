@@ -50,7 +50,23 @@ import {
   DollarSign,
   ArrowRight,
   CircleCheck,
+  MapPin,
 } from 'lucide-react';
+
+const serviceAreas = [
+  'Castle Pines',
+  'Castle Rock',
+  'Centennial',
+  'Cherry Creek',
+  'Columbine',
+  'Greenwood Village',
+  'Highlands Ranch',
+  'Ken Caryl',
+  'Littleton',
+  'Lone Tree',
+  'Parker',
+  'Sterling Ranch',
+];
 
 const features = [
   {
@@ -90,7 +106,7 @@ const features = [
   title="Home"
   description="Personalized mobile physical therapy delivered to you in Highlands Ranch, Littleton, Parker, and surrounding South Denver communities."
 >
-  <main
+  <div
     class="relative w-full min-h-screen flex flex-col"
     id="theme-preview"
     data-theme="default"
@@ -113,38 +129,31 @@ const features = [
 
       <!-- Hero content -->
       <div
-        class="absolute inset-0 flex items-center px-6 md:px-12 lg:px-20 max-w-72 lg:max-w-lg"
+        class="absolute inset-0 flex items-center px-6 md:px-12 lg:px-20 lg:max-w-4xl"
       >
-        <div class="max-w-4xl">
-          <h1 class="hero-heading">
-            Mobile care
-            <br />
-            <span class="whitespace-nowrap">
-              for
-              <span
-                class="font-serif italic text-xl md:text-4xl font-semibold lg:text-5xl text-sand"
-              >
-                modern life.
-              </span>
-            </span>
-            <p
-              class="mt-5 font-semibold text-deeper-teal text-sm md:text-xl lg:text-2xl w-44 md:w-72 lg:w-88"
-            >
-              Mobile Physical Therapy in Highlands Ranch & South Denver
-            </p>
+        <div class="">
+          <h1
+            class="hero-heading text-2xl font-semibold sm:text-3xl md:text-4xl lg:text-5xl"
+          >
+            Get back to what
+            <span class="block 2xl:inline whitespace-nowrap">moves you </span>
           </h1>
 
-          <div class="hero-sub-heading w-48 sm:w-60 lg:w-2xl">
+          <div
+            class="hero-sub-heading sm:text-base md:text-lg lg:text-2xl
+             w-46 sm:w-54 md:w-72 lg:w-96 xl:w-xl leading-6
+             md:leading-8 lg:leading-10"
+          >
             <div class="mt-5 h-px w-12 bg-deeper-teal"></div>
 
-            <p class="mt-5 max-w-md">
-              Premium, one-on-one physical therapy delivered to you—wherever you
-              are.
+            <p class="mt-5">
+              Premium mobile physical therapy in Highlands Ranch and South
+              Denver delivered directly to you&#8211;wherever you are.
             </p>
             <a
               href="/contact/"
               class="mt-6 inline-flex items-center gap-2
-                 rounded-full bg-sand
+                 rounded-full bg-stone-800
                  px-4 md:px-6 lg:px-8 py-2
                  text-xs md:text-lg font-semibold uppercase tracking-wide
                  text-white
@@ -450,7 +459,57 @@ const features = [
       </h1>
       <TestimonialCarousel testimonials={formattedTestimonials} client:load />
     </section>
-  </main>
+
+    <!-- <section class="bg-sand-bg py-10 md:py-20 lg:py-24">
+      <div class="mx-auto xl:max-w-4/5 px-3 md:px-8 lg:px-12">
+        <h3
+          class="text-center font-cormorant text-3xl font-semibold
+              text-deeper-teal md:text-4xl"
+        >
+          Areas We Serve
+        </h3>
+
+        <div
+          class="grid grid-cols-1 gap-8 items-center
+       lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+        >
+          <div class="text-deeper-teal">
+            <p class="mt-4 leading-relaxed">
+              Personalized, one-on-one mobile physical therapy in the comfort of
+              your own home throughout South Denver and surrounding communities.
+            </p>
+
+            <ul class="mt-6 grid grid-cols-2
+                 gap-x-4 gap-y-4">
+              {
+                serviceAreas.map((area) => (
+                  <li class="flex items-center gap-2">
+                    <MapPin className="size-5 shrink-0" aria-hidden="true" />
+                    <span class="text-sm font-medium lg:text-base">{area}</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <p class="mt-6 leading-relaxed">
+              Don't see your community listed? Reach out to learn more about
+              availability in your area.
+            </p>
+          </div>
+
+          <div class="w-full min-w-0 overflow-hidden rounded-2xl shadow-lg">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d270000!2d-104.95693809217951!3d39.54466819743488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xafc6008092714cdd%3A0xa35183559c4073f9!2sMVMNT%20Matters%20Physical%20Therapy!5e0!3m2!1sen!2sus!4v1798010473890!5m2!1sen!2sus"
+              class="block w-full h-110 md:h-120 lg:h-125 border-0"
+              title="MVMNT Matters Physical Therapy Service Areas"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </section> -->
+  </div>
 </BaseLayout>
 
 <style>

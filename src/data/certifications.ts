@@ -24,7 +24,7 @@ export const certifications: Certification[] = [
     name: "Orthopedic Clinical Specialist",
     icon: Star,
     description:
-      "The highest certification level for orthopedic physical therapy",
+      "Board certified orthopedic clinical specialist - a distinction held by less than 10% of physical therapists nationwide",
   },
   {
     short: "TPI 3",
