@@ -8,13 +8,12 @@ import elieHeadshot from '@assets/images/homepage/MVMT_Branding_FINAL-18.jpg';
 import heroImage from '@assets/images/homepage/hero-2.jpg';
 
 const testimonials = await getCollection('testimonials');
-const formattedTestimonials: Testimonial[] = testimonials.map((item) => ({
-  review: item.data.review,
-  ...(item.data.name?.trim() && { name: item.data.name }),
-  ...(item.data.relationship?.trim() && {
-    relationship: item.data.relationship,
-  }),
-  ...(item.data.headline?.trim() && { headline: item.data.headline }),
+const formattedTestimonials: Testimonial[] = testimonials.map(({ data }) => ({
+  review: data.review,
+  name: data.name?.trim() || undefined,
+  continuation: data.continuation?.trim() || undefined,
+  relationship: data.relationship?.trim() || undefined,
+  headline: data.headline?.trim() || undefined,
 }));
 
 const servicesWeTreat = [

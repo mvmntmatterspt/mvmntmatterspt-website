@@ -107,6 +107,12 @@ export default config({
           validation: { isRequired: false },
         }),
         review: fields.text({ label: "Review", multiline: true }),
+        continuation: fields.text({
+          label: "Remaining Testimonial (Optional)",
+          multiline: true,
+          description:
+            "The remaining portion displayed when a visitor clicks Read more.",
+        }),
       },
     }),
   },

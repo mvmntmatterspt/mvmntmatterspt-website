@@ -57,6 +57,7 @@ const testimonials = defineCollection({
       relationship: z.string().optional(),
       headline: z.string().optional(),
       review: z.string(),
+      continuation: z.string().optional().default(""),
     }),
 });
 

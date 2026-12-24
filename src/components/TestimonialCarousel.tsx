@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // Export the interface so Astro can reuse it for typing
@@ -7,6 +7,7 @@ export interface Testimonial {
   name?: string;
   relationship?: string;
   headline?: string;
+  continuation?: string;
 }
 
 interface TestimonialCarouselProps {
@@ -17,7 +18,9 @@ export default function TestimonialCarousel({
   testimonials,
 }: TestimonialCarouselProps): React.JSX.Element | null {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-
+  const [isExpanded, setIsExpanded] = useState(false);
+  const reviewRef = useRef<HTMLDivElement>(null);
+  const [reviewHeight, setReviewHeight] = useState<number>();
   // Return null or a fallback message if Keystatic returns an empty collection
   if (!testimonials || testimonials.length === 0) {
     return null;
@@ -36,12 +39,41 @@ export default function TestimonialCarousel({
       prev === 0 ? testimonials.length - 1 : prev - 1,
     );
   };
+  useEffect(() => {
+    const element = reviewRef.current;
+
+    if (!element) return;
+
+    const observer = new ResizeObserver(() => {
+      setReviewHeight(element.offsetHeight);
+    });
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [currentIndex, testimonials.length]);
 
   const handleNext = (): void => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
 
   const current = testimonials[currentIndex];
+  const continuation = current.continuation?.trim() ?? "";
+  const hasContinuation = continuation.length > 0;
+
+  const reviewText =
+    isExpanded && hasContinuation
+      ? `${current.review.trim()} ${continuation}`
+      : current.review;
+
+  console.log({
+    review: current.review,
+    continuation: current.continuation,
+    hasContinuation,
+    isExpanded,
+    reviewText,
+  });
+  const paragraphs = reviewText.split("\n").filter(Boolean);
 
   return (
     <div className="my-6 flex flex-col items-center justify-center md:min-h-72">
@@ -86,23 +118,57 @@ export default function TestimonialCarousel({
           >
             <div
               className="
+    overflow-hidden
+    transition-[height]
+    duration-500
+    ease-in-out
+    motion-reduce:transition-none
+  "
+              style={{ height: reviewHeight }}
+            >
+              <div
+                ref={reviewRef}
+                className="
     space-y-4
     text-xs md:text-lg
-     leading-7 md:leading-7
+    leading-7 md:leading-7
     text-stone-800/90
-    mb-4
+    pb-4
   "
-            >
-              {current.review
-                .split("\n")
-                .filter(Boolean)
-                .map((paragraph, index, arr) => (
+              >
+                {paragraphs.map((paragraph, index, arr) => (
                   <p key={index}>
                     {index === 0 && '"'}
                     {paragraph}
-                    {index === arr.length - 1 && '"'}
+
+                    {index === arr.length - 1 && (
+                      <>
+                        {hasContinuation && !isExpanded ? "…" : '"'}
+
+                        {hasContinuation && (
+                          <button
+                            type="button"
+                            onClick={() => setIsExpanded((prev) => !prev)}
+                            aria-expanded={isExpanded}
+                            className="
+              ml-2 inline
+              cursor-pointer
+              font-semibold
+              text-deeper-teal
+              underline
+              underline-offset-4
+              transition-opacity
+              hover:opacity-70
+            "
+                          >
+                            {isExpanded ? "Read less" : "Read more"}
+                          </button>
+                        )}
+                      </>
+                    )}
                   </p>
                 ))}
+              </div>
             </div>
             <div className="text-center">
               {current.name && (
